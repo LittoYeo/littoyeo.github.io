@@ -187,7 +187,8 @@ header a {
   }
 
   .toc:not([hidden]) {
-    display: block;
+    display: flex;
+    flex-direction: column;
     grid-column: 1;
     grid-row: 1;
     align-self: start;
@@ -195,7 +196,6 @@ header a {
     top: 0;
     max-height: 100vh;
     padding: 1.5rem 0;
-    overflow-y: auto;
     font-size: 0.9rem;
   }
 }
@@ -206,9 +206,28 @@ header a {
 }
 
 .toc ul {
+  min-height: 0;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
+}
+
+/* Reading progress, below the headings on longer posts */
+.reading-progress {
+  flex-shrink: 0;
+  height: 4px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.reading-progress div {
+  height: 100%;
+  background: var(--link);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .toc li {
