@@ -163,13 +163,15 @@ header a {
   display: none;
 }
 
-/* Blog: centred content, with the post's headings on the left if there's room */
+/* Blog: centred content. If there's room, a post's headings go on the left and
+   its date and tags on the right; otherwise the date and tags go under the title */
 .blog-content {
   max-width: 42rem;
   margin: 0 auto;
 }
 
-.toc {
+.toc,
+.post-meta {
   display: none;
 }
 
@@ -198,11 +200,55 @@ header a {
     padding: 1.5rem 0;
     font-size: 0.9rem;
   }
+
+  .post-meta {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .post-meta-inline {
+    display: none;
+  }
 }
 
-.toc p {
+.toc p,
+.post-meta p {
   margin: 0 0 0.5rem;
   font-weight: 600;
+}
+
+.post-meta .tags {
+  margin: 0;
+}
+
+.post-meta time {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  max-width: 100%;
+  padding: 0.1rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .toc ul {
@@ -252,6 +298,10 @@ header a {
 .toc a {
   color: var(--muted);
   text-decoration: none;
+}
+
+.toc a[aria-current] {
+  color: var(--link);
 }
 
 .toc a:hover {

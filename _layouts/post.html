@@ -4,6 +4,14 @@ layout: default
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign exact_minutes = words | divided_by: 200.0 -%}
 {%- assign minutes = exact_minutes | ceil -%}
+{%- capture published -%}
+<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+{%- endcapture -%}
+{%- capture tags -%}
+{%- if page.tags.size > 0 -%}
+<ul class="tags">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+{%- endif -%}
+{%- endcapture -%}
 <div class="blog-layout">
   <nav class="toc" aria-labelledby="toc-title" hidden>
     <p id="toc-title">On this page</p>
@@ -18,11 +26,19 @@ layout: default
   </nav>
   <article class="blog-content">
     <h1>{{ page.title | escape }}</h1>
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    <div class="post-meta-inline">{{ published }}{{ tags }}</div>
     <div class="post-body">
 {{ content }}
     </div>
   </article>
+  <aside class="post-meta" aria-label="About this post">
+    <p>Published</p>
+    {{ published }}
+    {%- if page.tags.size > 0 %}
+    <p>Tags</p>
+    {{ tags }}
+    {%- endif %}
+  </aside>
 </div>
 <script>
   // List the post's headings in the left column
@@ -33,7 +49,7 @@ layout: default
     if (!headings.length) return;
     var level = function (heading) { return Number(heading.tagName[1]); };
     var top = Math.min.apply(null, headings.map(level));
-    headings.forEach(function (heading, i) {
+    var links = headings.map(function (heading, i) {
       if (!heading.id) heading.id = 'section-' + (i + 1);
       var link = document.createElement('a');
       link.href = '#' + encodeURIComponent(heading.id);
@@ -42,6 +58,7 @@ layout: default
       item.style.paddingLeft = (level(heading) - top) * 0.75 + 'rem';
       item.append(link);
       list.append(item);
+      return link;
     });
     toc.hidden = false;
 
@@ -60,6 +77,35 @@ layout: default
       fill.style.transform = 'scaleX(' + done + ')';
       minutesRead.textContent = {{ minutes }} - Math.ceil({{ exact_minutes }} * (1 - done));
     }
+
+    // Highlight the heading of the section being read
+    var LINE = 100; // a heading counts as reached this many pixels from the top
+    var current = -1;
+    function highlight() {
+      var next = -1;
+      headings.forEach(function (heading, i) {
+        if (heading.getBoundingClientRect().top <= LINE) next = i;
+      });
+      // The last sections may be too short to ever reach the top
+      var page = document.documentElement;
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) {
+        next = headings.length - 1;
+      }
+      if (next === current) return;
+      if (links[current]) links[current].removeAttribute('aria-current');
+      current = next;
+      if (!links[current]) return;
+      links[current].setAttribute('aria-current', 'location');
+      // Keep it in view when the list itself scrolls
+      var item = links[current].getBoundingClientRect();
+      var box = list.getBoundingClientRect();
+      if (item.top < box.top) list.scrollTop -= box.top - item.top;
+      if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    highlight();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     new ResizeObserver(update).observe(article);
