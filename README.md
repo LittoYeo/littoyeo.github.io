@@ -5,7 +5,8 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 ## Structure
 
 - `index.markdown`: homepage, which lists blog posts
-- `about.markdown`: About page
+- `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
+- `_data/navigation.yml`: header tabs, in order
 - `_posts/`: blog posts
 - `_layouts/`: page templates (no theme is used)
 - `assets/style.css`: site styles
@@ -41,4 +42,6 @@ Jekyll skips posts dated in the future by default.
 
 ## Planned
 
-- A homepage with a Tarot reading section and my links, alongside the blog
+- Tarot readings on the Tarot page
+- Games on the Games page
+- My links

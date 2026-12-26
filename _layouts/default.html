@@ -9,9 +9,14 @@
 </head>
 <body>
   <header>
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav>
-      <a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-      <a href="{{ '/about/' | relative_url }}">About</a>
+      {%- for tab in site.data.navigation %}
+      {%- assign current = false %}
+      {%- if page.url == tab.url %}{% assign current = true %}{% endif %}
+      {%- if page.layout == 'post' and tab.url == '/' %}{% assign current = true %}{% endif %}
+      <a href="{{ tab.url | relative_url }}"{% if current %} aria-current="{% if page.url == tab.url %}page{% else %}true{% endif %}"{% endif %}>{{ tab.title | escape }}</a>
+      {%- endfor %}
     </nav>
   </header>
   <main>

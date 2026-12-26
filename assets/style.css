@@ -44,26 +44,42 @@ time {
 }
 
 /* Header */
-nav {
+header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
 }
 
-nav a {
+header a {
+  padding: 0.25rem 0 0.75rem;
   color: inherit;
   text-decoration: none;
 }
 
-nav a:hover {
-  text-decoration: underline;
+.site-title {
+  font-weight: 600;
 }
 
-nav a:first-child {
-  font-weight: 600;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+nav a {
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  border-color: var(--border);
+}
+
+nav a[aria-current] {
+  border-color: var(--link);
+  color: var(--link);
 }
 
 /* Post list */
