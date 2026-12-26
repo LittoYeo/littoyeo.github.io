@@ -12,6 +12,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
@@ -241,14 +245,21 @@ header a {
   list-style: none;
 }
 
-.tags li {
-  max-width: 100%;
+.tags a {
+  display: block;
   padding: 0.1rem 0.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
   color: var(--muted);
   font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.tags a:hover,
+.tags a[aria-current] {
+  border-color: var(--link);
+  color: var(--link);
 }
 
 .toc ul {
@@ -318,6 +329,38 @@ h1 + .subtitle {
   margin: -0.75rem 0 1.25rem;
   font-size: 1.15rem;
   line-height: 1.4;
+}
+
+/* Post search and tag filter */
+.post-filter {
+  margin-bottom: 1.5rem;
+}
+
+.post-filter input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+}
+
+.post-filter p {
+  margin: 0.75rem 0 0;
+}
+
+.active-tag a {
+  margin-left: 0.5rem;
+}
+
+.filter-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filter-status:empty {
+  display: none;
 }
 
 /* Post list */

@@ -1,0 +1,5 @@
+<ul class="tags">
+  {%- for tag in include.tags -%}
+  <li><a href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+  {%- endfor -%}
+</ul>

@@ -9,7 +9,7 @@ layout: default
 {%- endcapture -%}
 {%- capture tags -%}
 {%- if page.tags.size > 0 -%}
-<ul class="tags">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+{% include tags.html tags=page.tags %}
 {%- endif -%}
 {%- endcapture -%}
 <div class="blog-layout">

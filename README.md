@@ -8,7 +8,8 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 - `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
 - `_data/navigation.yml`: header tabs, in order
 - `_posts/`: blog posts
-- `_layouts/`: page templates (no theme is used)
+- `_layouts/`, `_includes/`: page templates (no theme is used)
+- `search.json`: post text for the search box, generated on each build
 - `assets/style.css`: site styles
 - `404.html`: not-found page
 - `_config.yml`: site settings

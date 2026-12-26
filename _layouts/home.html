@@ -5,19 +5,93 @@ layout: default
   <div class="blog-content">
 {{ content }}
 <h1>Posts</h1>
+<div class="post-filter" hidden>
+  <input type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
+  <p class="active-tag" hidden>Tagged <strong></strong> <a href="{{ '/' | relative_url }}">Show all posts</a></p>
+  <p class="filter-status" role="status"></p>
+</div>
 <ul class="posts">
   {% for post in site.posts %}
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
     {%- if post.subtitle %}
     <p class="subtitle">{{ post.subtitle | escape }}</p>
     {%- endif %}
     {%- if post.tags.size > 0 %}
-    <ul class="tags">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+    {% include tags.html tags=post.tags %}
     {%- endif %}
   </li>
   {% endfor %}
 </ul>
   </div>
 </div>
+<script>
+  // Filter the list by tag (?tag=) and search text (?q=)
+  (function () {
+    var filter = document.querySelector('.post-filter');
+    var input = filter.querySelector('input');
+    var status = filter.querySelector('.filter-status');
+    var params = new URLSearchParams(location.search);
+    var tag = (params.get('tag') || '').trim();
+    var fullText = null; // post text by URL, loaded when first needed
+
+    var posts = Array.from(document.querySelectorAll('.posts > li')).map(function (item) {
+      return {
+        item: item,
+        url: item.querySelector('.post-title').getAttribute('href'),
+        tags: Array.from(item.querySelectorAll('.tags a')),
+        text: Array.from(item.querySelectorAll('.post-title, .subtitle, .tags a'))
+          .map(function (el) { return el.textContent; }).join(' ')
+      };
+    });
+    function isActive(link) {
+      return link.textContent.toLowerCase() === tag.toLowerCase();
+    }
+
+    function apply() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var count = 0;
+      posts.forEach(function (post) {
+        var text = (post.text + ' ' + ((fullText && fullText[post.url]) || '')).toLowerCase();
+        var show = (!tag || post.tags.some(isActive)) &&
+          words.every(function (word) { return text.includes(word); });
+        post.item.hidden = !show;
+        if (show) count++;
+      });
+      status.textContent = !tag && !words.length ? '' :
+        count === 0 ? 'No posts found' : count + (count === 1 ? ' post' : ' posts');
+    }
+
+    function loadFullText() {
+      if (fullText) return;
+      fullText = {};
+      fetch('{{ "/search.json" | relative_url }}')
+        .then(function (response) { return response.json(); })
+        .then(function (data) { fullText = data; apply(); })
+        .catch(function () { fullText = null; }); // titles, subtitles and tags still work
+    }
+
+    input.addEventListener('focus', loadFullText);
+    input.addEventListener('input', function () {
+      loadFullText();
+      var query = input.value.trim();
+      if (query) params.set('q', query); else params.delete('q');
+      var search = params.toString();
+      history.replaceState(null, '', location.pathname + (search ? '?' + search : ''));
+      apply();
+    });
+
+    if (tag) {
+      filter.querySelector('.active-tag strong').textContent = tag;
+      filter.querySelector('.active-tag').hidden = false;
+      posts.forEach(function (post) {
+        post.tags.filter(isActive).forEach(function (link) { link.setAttribute('aria-current', 'true'); });
+      });
+    }
+    input.value = params.get('q') || '';
+    if (input.value) loadFullText();
+    filter.hidden = false;
+    apply();
+  })();
+</script>
