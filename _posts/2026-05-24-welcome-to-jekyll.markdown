@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Welcome to Jekyll!"
+subtitle: "A test subtitle to see how a short summary looks under the title"
 date:   2026-05-24 15:51:42 +1000
 categories: jekyll update
 tags: [testing, dummy text, random, coffee, late night ideas]

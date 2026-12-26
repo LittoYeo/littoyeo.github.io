@@ -10,6 +10,9 @@ layout: default
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    {%- if post.subtitle %}
+    <p class="subtitle">{{ post.subtitle | escape }}</p>
+    {%- endif %}
     {%- if post.tags.size > 0 %}
     <ul class="tags">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
     {%- endif %}

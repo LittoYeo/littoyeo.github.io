@@ -26,6 +26,9 @@ layout: default
   </nav>
   <article class="blog-content">
     <h1>{{ page.title | escape }}</h1>
+    {%- if page.subtitle %}
+    <p class="subtitle">{{ page.subtitle | escape }}</p>
+    {%- endif %}
     <div class="post-meta-inline">{{ published }}{{ tags }}</div>
     <div class="post-body">
 {{ content }}

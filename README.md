@@ -33,6 +33,7 @@ Create a file in `_posts/` named `YYYY-MM-DD-title.markdown`, starting with:
 ---
 layout: post
 title: "My post title"
+subtitle: "An optional short summary"
 date: 2026-01-31 12:00:00 +1000
 categories: example
 tags: [first tag, second tag]
