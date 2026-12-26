@@ -9,7 +9,7 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 - `_data/navigation.yml`: header tabs, in order
 - `_posts/`: blog posts
 - `_layouts/`, `_includes/`: page templates (no theme is used)
-- `search.json`: post text for the search box, generated on each build
+- `.github/workflows/deploy.yml`: builds and publishes the site
 - `assets/style.css`: site styles
 - `404.html`: not-found page
 - `_config.yml`: site settings
@@ -25,6 +25,18 @@ bundle exec jekyll serve
 ```
 
 Then open <http://127.0.0.1:4000>. Restart the server after changing `_config.yml`, as it isn't reloaded automatically.
+
+Search uses [Pagefind](https://pagefind.app/), which indexes the built site. To search post text locally, build the index in a second terminal while the server is running (you need Node.js):
+
+```bash
+npx pagefind@1.6.0 --site _site
+```
+
+Without it, local search covers only titles, subtitles and tags.
+
+## Deploy
+
+Pushing to `main` runs a GitHub Actions workflow that builds the site and search index, then publishes them to GitHub Pages. The repository's Pages source must be set to "GitHub Actions".
 
 ## Add a post
 

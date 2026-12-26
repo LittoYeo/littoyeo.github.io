@@ -363,6 +363,17 @@ h1 + .subtitle {
   display: none;
 }
 
+.excerpt {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.excerpt mark {
+  background: none;
+  color: var(--link);
+  font-weight: 600;
+}
+
 /* Post list */
 .posts {
   padding: 0;

@@ -5,7 +5,7 @@ layout: default
 {%- assign exact_minutes = words | divided_by: 200.0 -%}
 {%- assign minutes = exact_minutes | ceil -%}
 {%- capture published -%}
-<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+<time datetime="{{ page.date | date_to_xmlschema }}" data-pagefind-ignore>{{ page.date | date: "%-d %B %Y" }}</time>
 {%- endcapture -%}
 {%- capture tags -%}
 {%- if page.tags.size > 0 -%}
@@ -24,7 +24,7 @@ layout: default
       </div>
     </div>
   </nav>
-  <article class="blog-content">
+  <article class="blog-content" data-pagefind-body>
     <h1>{{ page.title | escape }}</h1>
     {%- if page.subtitle %}
     <p class="subtitle">{{ page.subtitle | escape }}</p>
