@@ -1,11 +1,20 @@
 ---
 layout: default
 ---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign exact_minutes = words | divided_by: 200.0 -%}
+{%- assign minutes = exact_minutes | ceil -%}
 <div class="blog-layout">
   <nav class="toc" aria-labelledby="toc-title" hidden>
     <p id="toc-title">On this page</p>
     <ul></ul>
-    <div class="reading-progress" aria-hidden="true" hidden><div></div></div>
+    <div class="reading-info" hidden>
+      <div class="reading-progress" aria-hidden="true"><div></div></div>
+      <div class="reading-stats">
+        <div>{{ words }} words</div>
+        <div><span class="minutes-read">0</span>/{{ minutes }} min read</div>
+      </div>
+    </div>
   </nav>
   <article class="blog-content">
     <h1>{{ page.title | escape }}</h1>
@@ -36,17 +45,20 @@ layout: default
     });
     toc.hidden = false;
 
-    // Reading progress, only for posts at least this many screens tall
+    // Reading progress and stats, only for posts at least this many screens tall
     var MIN_SCREENS = 2;
     var article = document.querySelector('.blog-content');
-    var progress = toc.querySelector('.reading-progress');
+    var info = toc.querySelector('.reading-info');
+    var fill = toc.querySelector('.reading-progress div');
+    var minutesRead = toc.querySelector('.minutes-read');
     function update() {
       var box = article.getBoundingClientRect();
-      progress.hidden = box.height < MIN_SCREENS * window.innerHeight;
+      info.hidden = box.height < MIN_SCREENS * window.innerHeight;
       // 0 at the top of the page, 1 once the end of the post is on screen
       var end = box.bottom + window.scrollY - window.innerHeight;
       var done = end > 0 ? Math.min(Math.max(window.scrollY / end, 0), 1) : 1;
-      progress.firstElementChild.style.transform = 'scaleX(' + done + ')';
+      fill.style.transform = 'scaleX(' + done + ')';
+      minutesRead.textContent = {{ minutes }} - Math.ceil({{ exact_minutes }} * (1 - done));
     }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
