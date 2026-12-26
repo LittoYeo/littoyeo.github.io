@@ -48,7 +48,7 @@ Dummy text to give this section some height, so there is something to scroll pas
 
 Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column.
 
-## Dummy H2 two
+## Dummy H2 two, which is a super long heading that keeps going and going so we can see how it wraps around in the left column and in the post itself
 
 Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column. Dummy text to give this section some height, so there is something to scroll past when testing the left column.
 
