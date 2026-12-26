@@ -7,6 +7,14 @@ github_username:  LittoYeo
 
 timezone: Australia/Sydney # used for post dates and URLs
 
+# Post addresses come from the filename, without the date: /my-post/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      permalink: /:title/
+
 # Build settings
 plugins:
   - jekyll-feed
