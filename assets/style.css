@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#222, #e6e6e6);
+  --muted: light-dark(#666, #a0a0a0);
+  --background: light-dark(#fff, #181818);
+  --surface: light-dark(#f4f4f4, #262626);
+  --border: light-dark(#ddd, #3a3a3a);
+  --link: light-dark(#0b5cad, #7ab8f5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Header */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a:first-child {
+  font-weight: 600;
+}
+
+/* Post list */
+.posts {
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  margin-bottom: 1rem;
+}
+
+.posts time {
+  display: block;
+}
+
+/* Code */
+code,
+pre {
+  background: var(--surface);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+code {
+  padding: 0.1rem 0.3rem;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+}
+
+figure {
+  margin: 1.5rem 0;
+}

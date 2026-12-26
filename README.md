@@ -1,35 +1,44 @@
-# Site deployment
+# littoyeo.github.io
 
-## What the workflow does
+Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), for hosting on GitHub Pages.
 
-The GitHub Actions workflow at [.github/workflows/deploy-jekyll.yml](.github/workflows/deploy-jekyll.yml#L1) builds this Jekyll site using Bundler and `jekyll build`, then publishes the generated `_site` contents to the `main` branch. This means the workflow will overwrite files on `main` with the generated site output.
+## Structure
 
-## Important notes
+- `index.markdown`: homepage, which lists blog posts
+- `about.markdown`: About page
+- `_posts/`: blog posts
+- `_layouts/`: page templates (no theme is used)
+- `assets/style.css`: site styles
+- `404.html`: not-found page
+- `_config.yml`: site settings
+- `Gemfile`: Ruby dependencies
 
-- This repository uses the free GitHub Actions tier for public repositories; the workflow will run without extra billing for a public repo.
-- The workflow pushes the built site to `main`. If you want a non-destructive deploy target, change `publish_branch` to `gh-pages` in the workflow and set GitHub Pages to serve from `gh-pages`.
-- A backup of the original root `index.html` and `index.css` is saved in `root-backup/`.
+## Run locally
 
-## Local build & test
-
-To build and preview the site locally:
+You need Ruby and Bundler (`gem install bundler`).
 
 ```bash
-gem install bundler
 bundle install
 bundle exec jekyll serve
 ```
 
-Visit `http://127.0.0.1:4000` to preview the site locally.
+Then open <http://127.0.0.1:4000>. Restart the server after changing `_config.yml`, as it isn't reloaded automatically.
 
-## Reverting or changing behavior
+## Add a post
 
-- To stop the workflow overwriting `main`, edit [.github/workflows/deploy-jekyll.yml](.github/workflows/deploy-jekyll.yml#L1) and set `publish_branch: gh-pages`.
-- To remove the workflow entirely, delete the file above and push the change.
+Create a file in `_posts/` named `YYYY-MM-DD-title.markdown`, starting with:
 
-If you'd like, I can switch the workflow to publish to `gh-pages` instead, or add a protective step to avoid overwriting specific files.
-This is a READEME.md file for littoyeo.github.io
+```yaml
+---
+layout: post
+title: "My post title"
+date: 2026-01-31 12:00:00 +1000
+categories: example
+---
+```
 
-This site has 2 main portions:
-1) The index page which hosts a Tarot reading section and my links
-2) The blog powered by Jekyll
+Jekyll skips posts dated in the future by default.
+
+## Planned
+
+- A homepage with a Tarot reading section and my links, alongside the blog
