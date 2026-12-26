@@ -1,10 +1,20 @@
+{%- assign description = page.subtitle | default: page.description -%}
+{%- if page.layout == 'post' -%}{%- assign description = description | default: page.excerpt -%}{%- endif -%}
+{%- assign description = description | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <meta name="description" content="{{ description | escape_once }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ description | escape_once }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% feed_meta %}
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -17,7 +27,7 @@
         <path class="icon-close" d="M6 6l12 12M18 6L6 18"/>
       </svg>
     </button>
-    <nav id="site-nav" class="site-nav">
+    <nav id="site-nav" class="site-nav" aria-label="Main">
       {%- for tab in site.data.navigation %}
       {%- assign current = false %}
       {%- if page.url == tab.url %}{% assign current = true %}{% endif %}

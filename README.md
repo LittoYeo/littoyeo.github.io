@@ -47,11 +47,13 @@ Create a file in `_posts/` named `YYYY-MM-DD-title.markdown`, starting with:
 layout: post
 title: "My post title"
 subtitle: "An optional short summary"
-date: 2026-01-31 12:00:00 +1000
+date: 2026-01-31
 categories: example
 tags: [first tag, second tag]
 ---
 ```
+
+If you add a time to `date`, include Sydney's current offset (`+1000`, or `+1100` during daylight saving), or the post can get the wrong date. For example: `2026-01-31 18:30:00 +1100`.
 
 Jekyll skips posts dated in the future by default.
 
