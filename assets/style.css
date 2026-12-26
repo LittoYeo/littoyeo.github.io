@@ -85,22 +85,22 @@ header a {
   font-weight: 600;
 }
 
-nav {
+.site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
 }
 
-nav a {
+.site-nav a {
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
 }
 
-nav a:hover {
+.site-nav a:hover {
   border-color: var(--border);
 }
 
-nav a[aria-current] {
+.site-nav a[aria-current] {
   border-color: var(--link);
   color: var(--link);
 }
@@ -137,23 +137,23 @@ nav a[aria-current] {
     cursor: pointer;
   }
 
-  .js nav {
+  .js .site-nav {
     display: none;
     flex-basis: 100%;
     flex-direction: column;
   }
 
-  .js .menu-button[aria-expanded="true"] + nav {
+  .js .menu-button[aria-expanded="true"] + .site-nav {
     display: flex;
   }
 
-  .js nav a {
+  .js .site-nav a {
     margin: 0;
     padding: 0.6rem 0;
     border: 0;
   }
 
-  .js nav a[aria-current] {
+  .js .site-nav a[aria-current] {
     font-weight: 600;
   }
 }
@@ -161,6 +161,69 @@ nav a[aria-current] {
 .menu-button[aria-expanded="false"] .icon-close,
 .menu-button[aria-expanded="true"] .icon-open {
   display: none;
+}
+
+/* Blog: centred content, with the post's headings on the left if there's room */
+.blog-content {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.toc {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .blog-content {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .toc:not([hidden]) {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+    font-size: 0.9rem;
+  }
+}
+
+.toc p {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.toc a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--link);
+  text-decoration: underline;
 }
 
 /* Post list */

@@ -17,7 +17,7 @@
         <path class="icon-close" d="M6 6l12 12M18 6L6 18"/>
       </svg>
     </button>
-    <nav id="site-nav">
+    <nav id="site-nav" class="site-nav">
       {%- for tab in site.data.navigation %}
       {%- assign current = false %}
       {%- if page.url == tab.url %}{% assign current = true %}{% endif %}

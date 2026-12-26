@@ -1,8 +1,38 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title | escape }}</h1>
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-  {{ content }}
-</article>
+<div class="blog-layout">
+  <nav class="toc" aria-labelledby="toc-title" hidden>
+    <p id="toc-title">On this page</p>
+    <ul></ul>
+  </nav>
+  <article class="blog-content">
+    <h1>{{ page.title | escape }}</h1>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    <div class="post-body">
+{{ content }}
+    </div>
+  </article>
+</div>
+<script>
+  // List the post's headings in the left column
+  (function () {
+    var toc = document.querySelector('.toc');
+    var list = toc.querySelector('ul');
+    var headings = Array.from(document.querySelectorAll('.post-body :is(h1, h2, h3, h4, h5, h6)'));
+    if (!headings.length) return;
+    var level = function (heading) { return Number(heading.tagName[1]); };
+    var top = Math.min.apply(null, headings.map(level));
+    headings.forEach(function (heading, i) {
+      if (!heading.id) heading.id = 'section-' + (i + 1);
+      var link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      var item = document.createElement('li');
+      item.style.paddingLeft = (level(heading) - top) * 0.75 + 'rem';
+      item.append(link);
+      list.append(item);
+    });
+    toc.hidden = false;
+  })();
+</script>
