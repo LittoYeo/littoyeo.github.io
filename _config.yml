@@ -8,6 +8,8 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://littoyeo.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  LittoYeo
 
+timezone: Australia/Sydney # used for post dates and URLs
+
 # Build settings
 plugins:
   - jekyll-feed
