@@ -13,9 +13,8 @@
 }
 
 body {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+  margin: 0;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
   background: var(--background);
   color: var(--text);
   font-family: system-ui, sans-serif;
@@ -104,6 +103,64 @@ nav a:hover {
 nav a[aria-current] {
   border-color: var(--link);
   color: var(--link);
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Phones: tabs collapse into a menu (they stay visible without JavaScript) */
+@media (max-width: 40rem) {
+  body {
+    padding-top: 0.5rem;
+  }
+
+  .js header {
+    align-items: center;
+    padding-bottom: 0.5rem;
+  }
+
+  .js .site-title {
+    padding: 0.5rem 0;
+  }
+
+  .js .menu-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .js nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+  }
+
+  .js .menu-button[aria-expanded="true"] + nav {
+    display: flex;
+  }
+
+  .js nav a {
+    margin: 0;
+    padding: 0.6rem 0;
+    border: 0;
+  }
+
+  .js nav a[aria-current] {
+    font-weight: 600;
+  }
+}
+
+.menu-button[aria-expanded="false"] .icon-close,
+.menu-button[aria-expanded="true"] .icon-open {
+  display: none;
 }
 
 /* Post list */

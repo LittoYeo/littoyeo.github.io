@@ -6,11 +6,18 @@
   <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   {% feed_meta %}
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <header>
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <nav>
+    <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="icon-open" d="M4 6h16M4 12h16M4 18h16"/>
+        <path class="icon-close" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    <nav id="site-nav">
       {%- for tab in site.data.navigation %}
       {%- assign current = false %}
       {%- if page.url == tab.url %}{% assign current = true %}{% endif %}
@@ -22,5 +29,22 @@
   <main>
     {{ content }}
   </main>
+  <script>
+    (function () {
+      var button = document.querySelector('.menu-button');
+      function setOpen(open) {
+        button.setAttribute('aria-expanded', String(open));
+      }
+      button.addEventListener('click', function () {
+        setOpen(button.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
