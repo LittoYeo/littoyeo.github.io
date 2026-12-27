@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: About LittoYeo and this site
 permalink: /about/
 ---
 

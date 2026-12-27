@@ -7,7 +7,7 @@ layout: default
     location.replace('{{ "/blog/" | relative_url }}' + location.search);
   }
 </script>
-<div class="home">
+<div class="content home">
   <section class="intro">
     <h1>{{ page.heading | default: site.title | escape }}</h1>
 {{ content }}

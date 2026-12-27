@@ -2,7 +2,7 @@
 # "layout: crossed" lays the second card across the first, with the third set apart
 - id: past-present-future
   title: Past / Present / Future
-  description: "The classic timeline: what brought you here, where you stand now, and where things are heading if the current course holds."
+  description: "The classic timeline: what brought you here, where you stand now, and where things are heading if the current course holds"
   positions:
     - name: Past
       hint: What brought you here
@@ -12,7 +12,7 @@
       hint: Where things are heading if the current course holds
 - id: situation-obstacle-advice
   title: Situation / Obstacle / Advice
-  description: "Best for getting unstuck: the heart of the matter, what's blocking you, and a practical next step."
+  description: "Best for getting unstuck: the heart of the matter, what's blocking you, and a practical next step"
   positions:
     - name: Situation
       hint: The heart of the matter
@@ -22,7 +22,7 @@
       hint: A practical next step
 - id: mind-body-spirit
   title: Mind / Body / Spirit
-  description: "Great for Sundays or resets: your mental state, physical needs, and deeper intuition."
+  description: "Great for Sundays or resets: your mental state, physical needs, and deeper intuition"
   positions:
     - name: Mind
       hint: Your mental state
@@ -31,31 +31,31 @@
     - name: Spirit
       hint: Your deeper intuition
 - id: relationship
-  title: You / The Other Person / The Relationship
-  description: Your energy, their energy, and the dynamic between you.
+  title: You / The other person / The relationship
+  description: Your energy, their energy, and the dynamic between you
   positions:
     - name: You
       hint: Your energy
-    - name: The Other Person
+    - name: The other person
       hint: Their energy
-    - name: The Relationship
+    - name: The relationship
       hint: The dynamic between you
 - id: two-options
-  title: Option A / Option B / Best Course of Action
-  description: Weighs two choices side by side before deciding.
+  title: Option A / Option B / Best course of action
+  description: Weighs two choices side by side before deciding
   positions:
     - name: Option A
       hint: The first choice
     - name: Option B
       hint: The second choice
-    - name: Best Course of Action
+    - name: Best course of action
       hint: How to approach the decision
 - id: crossed
-  title: Crossed 3-Card
-  description: Two crossing cards for the core situation and the conflict blocking it, plus a third, distant card for advice.
+  title: Crossed three-card
+  description: Two crossing cards for the core situation and the conflict blocking it, plus a third, distant card for advice
   layout: crossed
   positions:
-    - name: Core Situation
+    - name: Core situation
       hint: What's at the centre of things
     - name: Conflict
       hint: What's blocking it

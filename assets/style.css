@@ -167,26 +167,27 @@ header a {
   display: none;
 }
 
-/* Blog: centred content. If there's room, a post's headings go on the left and
-   its date and tags on the right; otherwise the date and tags go under the title */
-.blog-content {
+/* The centred column that every page's content sits in */
+.content {
   max-width: 42rem;
   margin: 0 auto;
 }
 
+/* Posts: if there's room, the headings go on the left and the date and tags on
+   the right; otherwise the date and tags go under the title */
 .toc,
 .post-meta {
   display: none;
 }
 
 @media (min-width: 72rem) {
-  .blog-layout {
+  .post-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr);
     gap: 2rem;
   }
 
-  .blog-content {
+  .post-layout .content {
     grid-column: 2;
     grid-row: 1;
     width: 100%;
@@ -375,11 +376,6 @@ h1 + .subtitle {
 }
 
 /* Homepage */
-.home {
-  max-width: 42rem;
-  margin: 0 auto;
-}
-
 .intro {
   padding: clamp(1.5rem, 6vw, 4rem) 0 1rem;
   font-size: 1.15rem;
@@ -452,10 +448,6 @@ h1 + .subtitle {
 }
 
 /* Tarot: choice of spreads, each with a small diagram of its layout */
-.spreads {
-  max-width: 42rem;
-}
-
 .spreads svg {
   display: block;
   width: 100%;
@@ -472,10 +464,6 @@ h1 + .subtitle {
 }
 
 /* Tarot reading: cards on the table, with their meanings below */
-.reading {
-  max-width: 42rem;
-}
-
 .tarot-table {
   --card: clamp(4.5rem, 25vw, 8rem); /* card width */
   --ratio: 1.6; /* card height, as a multiple of its width */

@@ -12,7 +12,7 @@ layout: default
 {% include tags.html tags=page.tags %}
 {%- endif -%}
 {%- endcapture -%}
-<div class="blog-layout">
+<div class="post-layout">
   <nav class="toc" aria-labelledby="toc-title" hidden>
     <p id="toc-title">On this page</p>
     <ul></ul>
@@ -24,7 +24,7 @@ layout: default
       </div>
     </div>
   </nav>
-  <article class="blog-content" data-pagefind-body>
+  <article class="content" data-pagefind-body>
     <h1>{{ page.title | escape }}</h1>
     {%- if page.subtitle %}
     <p class="subtitle">{{ page.subtitle | escape }}</p>
@@ -67,7 +67,7 @@ layout: default
 
     // Reading progress and stats, only for posts at least this many screens tall
     var MIN_SCREENS = 2;
-    var article = document.querySelector('.blog-content');
+    var article = document.querySelector('.post-layout .content');
     var info = toc.querySelector('.reading-info');
     var fill = toc.querySelector('.reading-progress div');
     var minutesRead = toc.querySelector('.minutes-read');

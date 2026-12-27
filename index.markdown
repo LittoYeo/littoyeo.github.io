@@ -1,5 +1,6 @@
 ---
 layout: home
+description: LittoYeo's corner of the internet, with a blog, tarot readings and games on the way
 heading: How do I put this…
 ---
 

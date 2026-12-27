@@ -10,17 +10,17 @@ positions:
     hint: What crosses you, whether it blocks or helps
   - name: Foundation
     hint: The root of the matter, beneath the surface
-  - name: Recent Past
+  - name: Recent past
     hint: What's just behind you
   - name: Aspiration
     hint: What you're aiming for, or the best you can hope for
-  - name: Near Future
+  - name: Near future
     hint: What's coming next
   - name: You
     hint: How you see yourself, and your approach
-  - name: Outside Influences
+  - name: Outside influences
     hint: The people and circumstances around you
-  - name: Hopes and Fears
+  - name: Hopes and fears
     hint: What you long for or dread, which can be the same thing
   - name: Outcome
     hint: Where this is leading if nothing changes
