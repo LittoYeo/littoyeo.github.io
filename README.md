@@ -141,7 +141,7 @@ These widths are in `assets/style.css`. The left column is built by the script i
 - Each game is a folder in `games/` with its own `index.html`, published as is at an address such as `/games/door/`. It doesn't use the site's layouts or styles.
 - To add a game, copy its folder in and add a card to `games.markdown`.
 - `games/door/` is a copy of [it's a(door)able](https://github.com/ncase/door) by Nicky Case, from [my fork](https://github.com/LittoYeo/door). The code and art are public domain. The sounds have their own licences, listed in `games/door/README.md`.
-- Two things differ from the original: the jazz music is removed, and the share links use this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`).
+- Changes from the original: the jazz music and social media links are removed, the Patreon button names Nicky Case, and the link to send uses this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`).
 
 ### Header tabs
 
