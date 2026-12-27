@@ -8,6 +8,7 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 - `blog.markdown`: the Blog tab, which lists every post
 - `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
 - `tarot/`: a page for each tarot spread, linked from the Tarot tab
+- `games/`: a folder for each game, linked from the Games tab
 - `_data/navigation.yml`: header tabs, in order, with the descriptions shown on the homepage
 - `_posts/`: blog posts
 - `_layouts/`, `_includes/`: page templates (no theme is used)
@@ -135,6 +136,13 @@ These widths are in `assets/style.css`. The left column is built by the script i
 - The 78 cards and their meanings are in `_data/tarot_cards.yml`. Each card has an equal chance of being upright or reversed.
 - Cards are drawn at random in the browser by the script in `_includes/tarot-reading.html`, which both spreads use. Nothing is saved, so reloading draws new cards.
 
+### Games
+
+- Each game is a folder in `games/` with its own `index.html`, published as is at an address such as `/games/door/`. It doesn't use the site's layouts or styles.
+- To add a game, copy its folder in and add a card to `games.markdown`.
+- `games/door/` is a copy of [it's a(door)able](https://github.com/ncase/door) by Nicky Case, from [my fork](https://github.com/LittoYeo/door). The code and art are public domain. The sounds have their own licences, listed in `games/door/README.md`.
+- Two things differ from the original: the jazz music is removed, and the share links use this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`).
+
 ### Header tabs
 
 To add a tab, create a page with a `permalink` and list it in `_data/navigation.yml`.
@@ -148,5 +156,4 @@ To add a tab, create a page with a `permalink` and list it in `_data/navigation.
 
 ## Planned
 
-- Games on the Games page
 - My links
