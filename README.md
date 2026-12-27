@@ -4,9 +4,10 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 
 ## Structure
 
-- `index.markdown`: homepage, which lists blog posts
+- `index.markdown`: homepage heading and introduction
+- `blog.markdown`: the Blog tab, which lists every post
 - `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
-- `_data/navigation.yml`: header tabs, in order
+- `_data/navigation.yml`: header tabs, in order, with the descriptions shown on the homepage
 - `_posts/`: blog posts
 - `_layouts/`, `_includes/`: page templates (no theme is used)
 - `.github/workflows/deploy.yml`: builds and publishes the site
@@ -59,6 +60,14 @@ If you add a time to `date`, include Sydney's current offset (`+1000`, or `+1100
 Jekyll skips posts dated in the future by default.
 
 ## How it works
+
+### Homepage
+
+- The heading and introduction are in `index.markdown`.
+- The site header is left out here (see `_layouts/default.html`), so the cards are the way to the other pages.
+- The cards come from `_data/navigation.yml`. Change a tab's `description` there, such as when it's no longer coming soon.
+- The three newest posts are listed automatically (`limit` in `_layouts/home.html`).
+- The blog used to be at `/`, so old links such as `/?tag=coffee` are sent on to `/blog/`.
 
 ### Posts
 
@@ -113,7 +122,7 @@ These widths are in `assets/style.css`. The left column is built by the script i
 ### Tags and search
 
 - Tags link to the Blog page with `?tag=`, and searches use `?q=`, so both can be shared as links. They can be combined, and tags ignore capital letters.
-- The filtering script is in `_layouts/home.html`. Everything runs in the browser.
+- The filtering script is in `_layouts/blog.html`. Everything runs in the browser.
 - Only the title, subtitle, tags and text of posts are indexed (`data-pagefind-body` in `_layouts/post.html`), not the other pages.
 - Results are ranked, and only the first 20 are shown (`MAX_RESULTS`).
 - The Pagefind version is set in both `.github/workflows/deploy.yml` and this README. Update them together.

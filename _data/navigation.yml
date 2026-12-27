@@ -1,9 +1,13 @@
-# Header tabs, in order
+# Header tabs, in order. The homepage also lists them, with their descriptions
 - title: Blog
-  url: /
+  url: /blog/
+  description: All my posts, searchable by word or tag
 - title: Tarot
   url: /tarot/
+  description: Coming soon
 - title: Games
   url: /games/
+  description: Coming soon
 - title: About
   url: /about/
+  description: What this site is

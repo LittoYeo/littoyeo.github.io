@@ -19,6 +19,7 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  {%- unless page.layout == 'home' %}
   <header>
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
@@ -31,14 +32,16 @@
       {%- for tab in site.data.navigation %}
       {%- assign current = false %}
       {%- if page.url == tab.url %}{% assign current = true %}{% endif %}
-      {%- if page.layout == 'post' and tab.url == '/' %}{% assign current = true %}{% endif %}
+      {%- if page.layout == 'post' and tab.url == '/blog/' %}{% assign current = true %}{% endif %}
       <a href="{{ tab.url | relative_url }}"{% if current %} aria-current="{% if page.url == tab.url %}page{% else %}true{% endif %}"{% endif %}>{{ tab.title | escape }}</a>
       {%- endfor %}
     </nav>
   </header>
+  {%- endunless %}
   <main>
     {{ content }}
   </main>
+  {%- unless page.layout == 'home' %}
   <script>
     (function () {
       var button = document.querySelector('.menu-button');
@@ -56,5 +59,6 @@
       });
     })();
   </script>
+  {%- endunless %}
 </body>
 </html>

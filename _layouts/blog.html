@@ -1,0 +1,152 @@
+---
+layout: default
+---
+<div class="blog-layout">
+  <div class="blog-content">
+{{ content }}
+<h1>Posts</h1>
+<div class="post-filter" hidden>
+  <input type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
+  <p class="active-tag" hidden>Tagged <strong></strong> <a href="{{ page.url | relative_url }}">Show all posts</a></p>
+  <p class="filter-status" role="status"></p>
+</div>
+<ul class="posts">
+  {% for post in site.posts %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+    <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    {%- if post.subtitle %}
+    <p class="subtitle">{{ post.subtitle | escape }}</p>
+    {%- endif %}
+    {%- if post.tags.size > 0 %}
+    {% include tags.html tags=post.tags %}
+    {%- endif %}
+  </li>
+  {% endfor %}
+</ul>
+  </div>
+</div>
+<script>
+  // Filter the list by tag (?tag=) and search text (?q=)
+  (function () {
+    var MAX_RESULTS = 20;
+    var filter = document.querySelector('.post-filter');
+    var input = filter.querySelector('input');
+    var status = filter.querySelector('.filter-status');
+    var list = document.querySelector('.posts');
+    var params = new URLSearchParams(location.search);
+    var tag = (params.get('tag') || '').trim();
+
+    var posts = Array.from(list.children).map(function (item) {
+      var excerpt = document.createElement('p');
+      excerpt.className = 'excerpt';
+      excerpt.hidden = true;
+      item.append(excerpt);
+      return {
+        item: item,
+        excerpt: excerpt,
+        path: item.querySelector('.post-title').pathname,
+        tags: Array.from(item.querySelectorAll('.tags a')),
+        text: Array.from(item.querySelectorAll('.post-title, .subtitle, .tags a'))
+          .map(function (el) { return el.textContent; }).join(' ').toLowerCase()
+      };
+    });
+    function isActive(link) {
+      return link.textContent.toLowerCase() === tag.toLowerCase();
+    }
+    var tagged = posts.filter(function (post) { return !tag || post.tags.some(isActive); });
+
+    // Show these posts, in this order. Each is { post, excerpt (optional HTML) }
+    function show(results, total) {
+      posts.forEach(function (post) { post.item.hidden = true; });
+      results.forEach(function (result) {
+        result.post.item.hidden = false;
+        result.post.excerpt.hidden = !result.excerpt;
+        result.post.excerpt.innerHTML = result.excerpt || '';
+        list.append(result.post.item);
+      });
+      status.textContent = !tag && !input.value.trim() ? '' :
+        total === 0 ? 'No posts found' :
+        total > results.length ? 'Showing the first ' + results.length + ' of ' + total + ' posts' :
+        total + (total === 1 ? ' post' : ' posts');
+    }
+
+    // The index is built after Jekyll runs, so it can be missing locally
+    var pagefind;
+    function loadPagefind() {
+      pagefind = pagefind || import('{{ "/pagefind/pagefind.js" | relative_url }}')
+        .catch(function () { return null; });
+      return pagefind;
+    }
+
+    async function searchIndex(engine, query) {
+      var options = {};
+      if (tag) {
+        var spellings = tagged.flatMap(function (post) {
+          return post.tags.filter(isActive).map(function (link) { return link.textContent; });
+        });
+        if (!spellings.length) return { results: [], total: 0 };
+        options.filters = { tag: { any: Array.from(new Set(spellings)) } };
+      }
+      var found = (await engine.search(query, options)).results;
+      var pages = await Promise.all(found.slice(0, MAX_RESULTS).map(function (r) { return r.data(); }));
+      var results = pages.map(function (page) {
+        var path = new URL(page.url, location.href).pathname;
+        return {
+          post: posts.find(function (post) { return post.path === path; }),
+          excerpt: page.excerpt
+        };
+      }).filter(function (result) { return result.post; });
+      return { results: results, total: found.length };
+    }
+
+    // Without the index: titles, subtitles and tags only
+    function searchList(query) {
+      var words = query.toLowerCase().split(/\s+/);
+      var results = tagged.filter(function (post) {
+        return words.every(function (word) { return post.text.includes(word); });
+      }).map(function (post) { return { post: post }; });
+      return { results: results, total: results.length };
+    }
+
+    var latest = 0;
+    async function apply() {
+      var run = ++latest;
+      var query = input.value.trim();
+      var found = { results: tagged.map(function (post) { return { post: post }; }), total: tagged.length };
+      if (query) {
+        var engine = await loadPagefind();
+        if (run !== latest) return; // the search text changed meanwhile
+        try {
+          found = engine ? await searchIndex(engine, query) : searchList(query);
+        } catch (error) {
+          found = searchList(query);
+        }
+        if (run !== latest) return;
+      }
+      show(found.results, found.total);
+    }
+
+    var timer;
+    input.addEventListener('focus', loadPagefind);
+    input.addEventListener('input', function () {
+      var query = input.value.trim();
+      if (query) params.set('q', query); else params.delete('q');
+      var search = params.toString();
+      history.replaceState(null, '', location.pathname + (search ? '?' + search : ''));
+      clearTimeout(timer);
+      timer = setTimeout(apply, 150);
+    });
+
+    if (tag) {
+      filter.querySelector('.active-tag strong').textContent = tag;
+      filter.querySelector('.active-tag').hidden = false;
+      posts.forEach(function (post) {
+        post.tags.filter(isActive).forEach(function (link) { link.setAttribute('aria-current', 'true'); });
+      });
+    }
+    input.value = params.get('q') || '';
+    filter.hidden = false;
+    apply();
+  })();
+</script>

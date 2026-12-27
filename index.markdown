@@ -1,6 +1,6 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: home
+heading: How do I put this…
 ---
+
+Hi, I'm LittoYeo, and this is my corner of the internet. There's a blog to read, with tarot and games on the way.
