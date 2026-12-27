@@ -1,0 +1,26 @@
+# The Celtic Cross positions, in the order they're laid out
+# "numbered" puts numbers on the face-down cards instead of the position names
+title: Celtic Cross
+layout: celtic-cross
+numbered: true
+positions:
+  - name: Present
+    hint: The heart of the situation
+  - name: Challenge
+    hint: What crosses you, whether it blocks or helps
+  - name: Foundation
+    hint: The root of the matter, beneath the surface
+  - name: Recent Past
+    hint: What's just behind you
+  - name: Aspiration
+    hint: What you're aiming for, or the best you can hope for
+  - name: Near Future
+    hint: What's coming next
+  - name: You
+    hint: How you see yourself, and your approach
+  - name: Outside Influences
+    hint: The people and circumstances around you
+  - name: Hopes and Fears
+    hint: What you long for or dread, which can be the same thing
+  - name: Outcome
+    hint: Where this is leading if nothing changes

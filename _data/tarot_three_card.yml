@@ -1,0 +1,63 @@
+# The choices on the three-card page, in order. "id" is used in the address (?spread=)
+# "layout: crossed" lays the second card across the first, with the third set apart
+- id: past-present-future
+  title: Past / Present / Future
+  description: "The classic timeline: what brought you here, where you stand now, and where things are heading if the current course holds."
+  positions:
+    - name: Past
+      hint: What brought you here
+    - name: Present
+      hint: Where you stand now
+    - name: Future
+      hint: Where things are heading if the current course holds
+- id: situation-obstacle-advice
+  title: Situation / Obstacle / Advice
+  description: "Best for getting unstuck: the heart of the matter, what's blocking you, and a practical next step."
+  positions:
+    - name: Situation
+      hint: The heart of the matter
+    - name: Obstacle
+      hint: What's blocking you
+    - name: Advice
+      hint: A practical next step
+- id: mind-body-spirit
+  title: Mind / Body / Spirit
+  description: "Great for Sundays or resets: your mental state, physical needs, and deeper intuition."
+  positions:
+    - name: Mind
+      hint: Your mental state
+    - name: Body
+      hint: Your physical needs
+    - name: Spirit
+      hint: Your deeper intuition
+- id: relationship
+  title: You / The Other Person / The Relationship
+  description: Your energy, their energy, and the dynamic between you.
+  positions:
+    - name: You
+      hint: Your energy
+    - name: The Other Person
+      hint: Their energy
+    - name: The Relationship
+      hint: The dynamic between you
+- id: two-options
+  title: Option A / Option B / Best Course of Action
+  description: Weighs two choices side by side before deciding.
+  positions:
+    - name: Option A
+      hint: The first choice
+    - name: Option B
+      hint: The second choice
+    - name: Best Course of Action
+      hint: How to approach the decision
+- id: crossed
+  title: Crossed 3-Card
+  description: Two crossing cards for the core situation and the conflict blocking it, plus a third, distant card for advice.
+  layout: crossed
+  positions:
+    - name: Core Situation
+      hint: What's at the centre of things
+    - name: Conflict
+      hint: What's blocking it
+    - name: Advice
+      hint: Guidance from a distance

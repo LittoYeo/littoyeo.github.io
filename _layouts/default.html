@@ -33,6 +33,7 @@
       {%- assign current = false %}
       {%- if page.url == tab.url %}{% assign current = true %}{% endif %}
       {%- if page.layout == 'post' and tab.url == '/blog/' %}{% assign current = true %}{% endif %}
+      {%- if tab.url == '/tarot/' and page.url contains '/tarot/' %}{% assign current = true %}{% endif %}
       <a href="{{ tab.url | relative_url }}"{% if current %} aria-current="{% if page.url == tab.url %}page{% else %}true{% endif %}"{% endif %}>{{ tab.title | escape }}</a>
       {%- endfor %}
     </nav>

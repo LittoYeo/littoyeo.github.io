@@ -7,6 +7,7 @@ Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), 
 - `index.markdown`: homepage heading and introduction
 - `blog.markdown`: the Blog tab, which lists every post
 - `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
+- `tarot/`: a page for each tarot spread, linked from the Tarot tab
 - `_data/navigation.yml`: header tabs, in order, with the descriptions shown on the homepage
 - `_posts/`: blog posts
 - `_layouts/`, `_includes/`: page templates (no theme is used)
@@ -127,6 +128,13 @@ These widths are in `assets/style.css`. The left column is built by the script i
 - Results are ranked, and only the first 20 are shown (`MAX_RESULTS`).
 - The Pagefind version is set in both `.github/workflows/deploy.yml` and this README. Update them together.
 
+### Tarot
+
+- The three-card choices and their positions are in `_data/tarot_three_card.yml`. Each has its own link, such as `/tarot/three-card/?spread=mind-body-spirit`.
+- The Celtic Cross positions are in `_data/tarot_celtic_cross.yml`. The layout in `assets/style.css` depends on their order.
+- The 78 cards and their meanings are in `_data/tarot_cards.yml`. Each card has an equal chance of being upright or reversed.
+- Cards are drawn at random in the browser by the script in `_includes/tarot-reading.html`, which both spreads use. Nothing is saved, so reloading draws new cards.
+
 ### Header tabs
 
 To add a tab, create a page with a `permalink` and list it in `_data/navigation.yml`.
@@ -140,6 +148,5 @@ To add a tab, create a page with a `permalink` and list it in `_data/navigation.
 
 ## Planned
 
-- Tarot readings on the Tarot page
 - Games on the Games page
 - My links

@@ -1,0 +1,89 @@
+{%- comment -%}
+  The card table, meanings and drawing script, shared by the tarot spreads.
+  Takes back_url and back_text for the link at the end. The page then calls
+  startReading(spread) with a spread from _data/
+{%- endcomment -%}
+<noscript><p>Tarot readings need JavaScript to draw the cards.</p></noscript>
+
+<div id="reading" class="reading" hidden>
+  <p>Keep your question in mind, then turn over each card.</p>
+  <div class="tarot-table"></div>
+  <ol class="tarot-meanings" aria-live="polite"></ol>
+  <p><button class="draw-again" type="button" hidden>Shuffle and draw again</button></p>
+  <p><a href="{{ include.back_url | relative_url }}">{{ include.back_text }}</a></p>
+</div>
+
+<script>
+  var startReading = (function () {
+    var meanings = {{ site.data.tarot_cards | jsonify }};
+    var reading = document.getElementById('reading');
+    var table = reading.querySelector('.tarot-table');
+    var list = reading.querySelector('.tarot-meanings');
+    var again = reading.querySelector('.draw-again');
+
+    function add(parent, tag, className, text) {
+      var element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function drawCards(count) {
+      var deck = Object.keys(meanings);
+      var drawn = [];
+      while (drawn.length < count) {
+        drawn.push({
+          name: deck.splice(Math.floor(Math.random() * deck.length), 1)[0],
+          reversed: Math.random() < 0.5
+        });
+      }
+      return drawn;
+    }
+
+    function deal(spread) {
+      var cards = drawCards(spread.positions.length);
+      var remaining = cards.length;
+      table.textContent = '';
+      list.textContent = '';
+      again.hidden = true;
+
+      spread.positions.forEach(function (position, index) {
+        var card = cards[index];
+        var fullName = card.name + (card.reversed ? ' (reversed)' : '');
+        var button = add(table, 'button', 'tarot-card');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Turn over card: ' + position.name);
+        var label = add(button, 'span', '', spread.numbered ? String(index + 1) : position.name);
+
+        var item = add(list, 'li');
+        add(item, 'h2', '', (spread.numbered ? (index + 1) + '. ' : '') + position.name);
+        add(item, 'p', 'subtitle', position.hint);
+
+        button.addEventListener('click', function () {
+          if (button.classList.contains('turned')) return;
+          button.classList.add('turned');
+          button.classList.toggle('reversed', card.reversed);
+          button.setAttribute('aria-label', position.name + ': ' + fullName);
+          button.setAttribute('aria-disabled', 'true');
+          label.textContent = card.name;
+          var meaning = add(item, 'p');
+          add(meaning, 'strong', '', fullName);
+          meaning.appendChild(document.createTextNode(': ' + meanings[card.name][card.reversed ? 'reversed' : 'upright']));
+          remaining -= 1;
+          again.hidden = remaining > 0;
+        });
+      });
+    }
+
+    return function (spread) {
+      if (spread.layout) table.classList.add(spread.layout);
+      again.addEventListener('click', function () {
+        deal(spread);
+        table.querySelector('button').focus();
+      });
+      reading.hidden = false;
+      deal(spread);
+    };
+  })();
+</script>
