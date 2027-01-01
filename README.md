@@ -143,6 +143,10 @@ These widths are in `assets/style.css`. The left column is built by the script i
 - `games/door/` is a copy of [it's a(door)able](https://github.com/ncase/door) by Nicky Case, from [my fork](https://github.com/LittoYeo/door). The code and art are public domain. The sounds have their own licences, listed in `games/door/README.md`.
 - Changes from the original: the jazz music and social media links are removed, the Patreon button names Nicky Case, and the link to send uses this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`).
 
+### Footer
+
+The footer is in `_layouts/default.html`, so it's on every page except the games. It links to the RSS feed and to the GitHub profile set by `github_username` in `_config.yml`.
+
 ### Header tabs
 
 To add a tab, create a page with a `permalink` and list it in `_data/navigation.yml`.
