@@ -1,4 +1,4 @@
-title: HowDoIPutThis
+title: "How Do I Put This ...?" # the site's name, used everywhere it appears
 email: littoyeo@gmail.com
 description: LittoYeo's blog # shown in the RSS feed, search results and link previews
 baseurl: "" # the subpath of your site, e.g. /blog

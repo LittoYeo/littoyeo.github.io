@@ -1,10 +1,10 @@
 # littoyeo.github.io
 
-Source for my personal site, a blog built with [Jekyll](https://jekyllrb.com/), for hosting on GitHub Pages.
+Source for How Do I Put This ...?, my personal site and blog, built with [Jekyll](https://jekyllrb.com/), for hosting on GitHub Pages.
 
 ## Structure
 
-- `index.markdown`: homepage heading and introduction
+- `index.markdown`: homepage introduction
 - `blog.markdown`: the Blog tab, which lists every post
 - `tarot.markdown`, `games.markdown`, `about.markdown`: the other tabs
 - `tarot/`: a page for each tarot spread, linked from the Tarot tab
@@ -65,7 +65,8 @@ Jekyll skips posts dated in the future by default.
 
 ### Homepage
 
-- The heading and introduction are in `index.markdown`.
+- The heading is the site's name, set by `title` in `_config.yml`. The same setting is used in the header, page titles, link previews and RSS feed.
+- The introduction is in `index.markdown`.
 - The site header is left out here (see `_layouts/default.html`), so the cards are the way to the other pages.
 - The cards come from `_data/navigation.yml`. Change a tab's `description` there, such as when it's no longer coming soon.
 - The three newest posts are listed automatically (`limit` in `_layouts/home.html`).

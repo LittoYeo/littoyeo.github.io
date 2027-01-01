@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal site of LittoYeo ("HowDoIPutThis"), live at <https://littoyeo.github.io>: a blog, tarot readings and browser games. Built with Jekyll 4 using custom layouts (no theme), plain CSS and vanilla JavaScript. There is no JS build step, `package.json`, linter or test suite.
+Personal site of LittoYeo ("How Do I Put This ...?", always written exactly like that and set by `title` in `_config.yml`), live at <https://littoyeo.github.io>: a blog, tarot readings and browser games. Built with Jekyll 4 using custom layouts (no theme), plain CSS and vanilla JavaScript. There is no JS build step, `package.json`, linter or test suite.
 
 `README.md` is the detailed reference for how each feature behaves. Read the relevant section before changing a feature, and update it in the same change.
 

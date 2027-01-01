@@ -420,6 +420,7 @@ h1 + .subtitle {
   font-size: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
+  text-wrap: balance; /* keeps the "...?" from sitting alone on a line */
 }
 
 .intro p {
