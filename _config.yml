@@ -23,6 +23,7 @@ plugins:
 # Files to leave out of the built site
 exclude:
   - README.md
+  - CLAUDE.md
   - assets/placeholder.md
   - Gemfile
   - Gemfile.lock
