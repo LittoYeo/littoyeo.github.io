@@ -25,7 +25,7 @@ The repository is public, so never commit anything private, including drafts.
 ## Where things are
 
 - `_data/navigation.yml`: header tabs, which are also the homepage cards
-- `_layouts/default.html`: shell for every Jekyll page (meta tags, header, menu script). `home`, `blog`, `page` and `post` build on it
+- `_layouts/default.html`: shell for every Jekyll page (meta tags, header, footer, menu script). `home`, `blog`, `page` and `post` build on it
 - `_layouts/blog.html`: post list, with the search and tag filter script
 - `_layouts/post.html`: post page, with the headings column and reading progress script
 - `_includes/tarot-reading.html`: card table and drawing script, shared by both pages in `tarot/`
