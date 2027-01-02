@@ -148,6 +148,8 @@ These widths are in `assets/style.css`. The left column is built by the script i
 
 The footer is in `_layouts/default.html`, so it's on every page except the games. It links to the RSS feed and to the GitHub profile set by `github_username` in `_config.yml`.
 
+The email address on the About page is set by `email` in `_config.yml`.
+
 ### Header tabs
 
 To add a tab, create a page with a `permalink` and list it in `_data/navigation.yml`.
