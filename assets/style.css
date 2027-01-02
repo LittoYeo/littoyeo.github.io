@@ -1,11 +1,23 @@
 :root {
   color-scheme: light dark;
-  --text: light-dark(#222, #e6e6e6);
-  --muted: light-dark(#666, #a0a0a0);
-  --background: light-dark(#fff, #181818);
-  --surface: light-dark(#f4f4f4, #262626);
-  --border: light-dark(#ddd, #3a3a3a);
-  --link: light-dark(#0b5cad, #7ab8f5);
+
+  /* Coastal palette */
+  --coastal-mist: #f0f4f6;
+  --coastal-blue: #7da8bf;
+  --coastal-navy: #0d2b3e;
+  --coastal-sand: #e6c9a8;
+  --coastal-coral: #d97a5e;
+  --coastal-sage: #7c8f7a;
+
+  /* Sage, and blue in light mode, are too low in contrast for text, so muted
+     text and links use darker or lighter shades of them */
+  --text: light-dark(var(--coastal-navy), var(--coastal-mist));
+  --muted: light-dark(#536551, #aabca8);
+  --background: light-dark(var(--coastal-mist), var(--coastal-navy));
+  --surface: light-dark(#fff, #16384d);
+  --border: light-dark(var(--coastal-sand), #345468);
+  --link: light-dark(#2b6280, var(--coastal-blue));
+  --accent: var(--coastal-coral); /* decoration only, not text */
 }
 
 * {
@@ -108,7 +120,7 @@ header a {
 }
 
 .site-nav a[aria-current] {
-  border-color: var(--link);
+  border-color: var(--accent);
   color: var(--link);
 }
 
@@ -331,7 +343,7 @@ footer a:hover {
 
 .reading-progress div {
   height: 100%;
-  background: var(--link);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }
