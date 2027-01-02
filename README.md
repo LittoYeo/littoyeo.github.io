@@ -139,12 +139,15 @@ These widths are in `assets/style.css`. The left column is built by the script i
 
 ### Games
 
-- Each game is a folder in `games/` with its own `index.html`, published as is at an address such as `/games/door/`. It doesn't use the site's layouts or styles.
+- Each game is a folder in `games/` with its own `index.html`, published at an address such as `/games/door/`. It doesn't use the site's layouts, and has its own styles.
 - To add a game, copy its folder in and add a card to `games.markdown`.
+- Games keep the site's header, so people can leave at any time. To add it, give the game's `index.html` front matter, load `assets/style.css` before the game's own styles, and put `{% include header.html %}` at the top of the body. `games/door/` shows how, including a "Back to all games" link and undoing the site's styles inside the game.
 - `games/door/` is a copy of [it's a(door)able](https://github.com/ncase/door) by Nicky Case, from [my fork](https://github.com/LittoYeo/door). The code and art are public domain. The sounds have their own licences, listed in `games/door/README.md`.
-- Changes from the original: the jazz music and social media links are removed, the Patreon button names Nicky Case, and the link to send uses this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`).
+- Changes from the original: the jazz music and social media links are removed, the Patreon button names Nicky Case, and the link to send uses this site's address (`GAME_URL` in `games/door/js/game.js`, and the `og:` tags in `games/door/index.html`). It also has the site's header, shrinks to fit the space below it, and leaves keys it doesn't need (such as Tab and browser shortcuts) to the browser.
 
 ### Footer
+
+The header is in `_includes/header.html`, with its menu script. It's on every page except the homepage, including the games.
 
 The footer is in `_layouts/default.html`, so it's on every page except the games. It links to the RSS feed and to the GitHub profile set by `github_username` in `_config.yml`.
 

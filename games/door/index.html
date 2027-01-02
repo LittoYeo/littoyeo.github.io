@@ -1,6 +1,12 @@
+---
+title: it's a(door)able
+description: a one-minute minigame.
+---
 <!doctype>
 <html>
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<!-- Place this data between the <head> tags of your website -->
 	<title>it's a(door)able</title>
@@ -20,11 +26,19 @@
 	<meta property="og:description" content="a one-minute minigame.">
 	<meta property="og:site_name" content="it's a(door)able">
 
-	<!-- Style -->
-	<link rel="stylesheet" type="text/css" href="css/index.css"> 
+	<!-- Style: the site's, for the header, then the game's -->
+	<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+	<link rel="stylesheet" type="text/css" href="css/index.css?v={{ site.time | date: '%s' }}">
+	<script>document.documentElement.classList.add('js');</script>
 
 </head>
 <body>
+
+	{% include header.html %}
+	<p id="back"><a href="{{ '/games/' | relative_url }}">Back to all games</a></p>
+
+	<div id="game">
+	<div id="game_scaler">
 
 	<div id="loading"><div>LOADING</div></div>
 
@@ -50,7 +64,7 @@
 		</div>
 		<!--/span-->
 
-		<div id="screen_three">
+		<div id="screen_three" inert>
 
 			<div id="bottom">
 				<a href="http://ncase.me/">made by Nicky Case</a>
@@ -90,11 +104,28 @@
 		</div>
 		
 	</div>
+
+	</div>
+	</div>
 </body>
 </html>
 
-<script src="js/Key.js"></script>
-<script src="js/game.js"></script>
+<script>
+// Shrink the game to fit the space under the header, if it's too small for it
+(function(){
+	var game = document.getElementById("game");
+	var scaler = document.getElementById("game_scaler");
+	function fit(){
+		var scale = Math.min(1, game.clientWidth/960, game.clientHeight/560);
+		scaler.style.width = scaler.style.height = (100/scale)+"%";
+		scaler.style.transform = "scale("+scale+")";
+	}
+	window.addEventListener("resize",fit);
+	fit();
+})();
+</script>
+<script src="js/Key.js?v={{ site.time | date: '%s' }}"></script>
+<script src="js/game.js?v={{ site.time | date: '%s' }}"></script>
 <script src="js/soundjs-0.6.0.min.js"></script>
 
 <script>

@@ -14,8 +14,15 @@
 	};
 
 	// Event Handling
+	// Leave keys the game doesn't use, browser shortcuts, and Enter and Space on
+	// the site's header to the browser, so people can always get out of the game
+	var isForBrowser = function(event,code){
+		if(!code || event.ctrlKey || event.metaKey || event.altKey) return true;
+		return code=="action" && event.target.closest && event.target.closest("a, button");
+	}
 	var onKeyDown = function(event){
 		var code = KEY_CODES[event.keyCode];
+		if(isForBrowser(event,code)) return;
 	    Key[code] = true;
 	    if(window.STAGE==4) return;
 	    event.stopPropagation();
@@ -24,6 +31,7 @@
 	var onKeyUp = function(event){
 		var code = KEY_CODES[event.keyCode];
 	    Key[code] = false;
+		if(isForBrowser(event,code)) return;
 	    if(window.STAGE==4) return;
 	    event.stopPropagation();
 	    event.preventDefault();

@@ -25,14 +25,15 @@ The repository is public, so never commit anything private, including drafts.
 ## Where things are
 
 - `_data/navigation.yml`: header tabs, which are also the homepage cards
-- `_layouts/default.html`: shell for every Jekyll page (meta tags, header, footer, menu script). `home`, `blog`, `page` and `post` build on it
+- `_layouts/default.html`: shell for every page except the games (meta tags, header, footer). `home`, `blog`, `page` and `post` build on it
+- `_includes/header.html`: header and menu script, shared by `default.html` and the games
 - `_layouts/blog.html`: post list, with the search and tag filter script
 - `_layouts/post.html`: post page, with the headings column and reading progress script
 - `_includes/tarot-reading.html`: card table and drawing script, shared by both pages in `tarot/`
 - `_data/tarot_*.yml`: cards, meanings and spreads
-- `assets/style.css`: the only stylesheet for the site
+- `assets/style.css`: the only stylesheet for the site. Games load it too, for the header
 - `assets/placeholder.md`: specs for images still to be made
-- `games/<name>/`: standalone games, published as is, without the site's layouts or styles
+- `games/<name>/`: standalone games with their own styles, plus the site's header
 
 ## Things that break easily
 

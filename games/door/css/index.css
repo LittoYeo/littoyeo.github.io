@@ -1,15 +1,56 @@
+/* The site's header sits above the game, which fills the rest of the window */
 body{
-	margin:0;
+	height: 100vh;
+	height: 100dvh;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+}
+header{
+	padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 0;
+}
+#back{
+	margin: 0;
+	padding: 0.4rem clamp(1.25rem, 4vw, 3rem);
+	font-size: 0.9rem;
+}
+@media (max-width: 40rem){
+	header{
+		padding-top: 0.5rem;
+	}
+}
 
+/* Undo the site's styles inside the game */
+#game{
+	flex: 1;
+	min-height: 0;
+	position: relative;
+	overflow: hidden;
+	overflow: clip; /* so focusing the message box can't scroll it */
+	color-scheme: light;
+	color: #000;
 	font-family: Helvetica, Arial, sans-serif;
 	font-weight: 100;
-
-	overflow: hidden;
-
+	line-height: normal;
 }
+#game :not(input){
+	box-sizing: content-box;
+}
+#game_scaler{
+	position: relative;
+	transform-origin: 0 0;
+}
+
 canvas{
 	float:left;
 	margin-right: 20px;
+}
+/* Centred like the background behind it, so they stay lined up */
+#canvas_intro{
+	position: absolute;
+	top: 50%; left: 50%;
+	margin: 0;
+	transform: translate(-50%, -50%);
 }
 #whole_container{
 	position: absolute;
@@ -25,6 +66,7 @@ canvas{
 	position: relative;
 }
 #screen_one{
+	overflow: hidden;
 	background-color: #bbb;
 	background-image: url(intro.png);
 	background-repeat: no-repeat;
@@ -154,7 +196,7 @@ input#your_link{
 }
 
 #loading{
-	position: fixed;
+	position: absolute;
 	top:0; left:0;
 
 	width:100%;
