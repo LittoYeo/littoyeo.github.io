@@ -150,6 +150,10 @@ The footer is in `_layouts/default.html`, so it's on every page except the games
 
 The email address on the About page is set by `email` in `_config.yml`.
 
+### Colours
+
+The site uses a palette called Coastal, set at the top of `assets/style.css`. The `--coastal-` variables are the palette itself. The ones below them (`--text`, `--link` and so on) choose which colour each part of the site uses in light and dark mode, and the rest of the stylesheet only uses those. Coral is for decoration, such as the line under the current tab, as it's too pale for text in light mode.
+
 ### Header tabs
 
 To add a tab, create a page with a `permalink` and list it in `_data/navigation.yml`.
