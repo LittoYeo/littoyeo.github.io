@@ -20,24 +20,7 @@
 </head>
 <body>
   {%- unless page.layout == 'home' %}
-  <header>
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path class="icon-open" d="M4 6h16M4 12h16M4 18h16"/>
-        <path class="icon-close" d="M6 6l12 12M18 6L6 18"/>
-      </svg>
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      {%- for tab in site.data.navigation %}
-      {%- assign current = false %}
-      {%- if page.url == tab.url %}{% assign current = true %}{% endif %}
-      {%- if page.layout == 'post' and tab.url == '/blog/' %}{% assign current = true %}{% endif %}
-      {%- if tab.url == '/tarot/' and page.url contains '/tarot/' %}{% assign current = true %}{% endif %}
-      <a href="{{ tab.url | relative_url }}"{% if current %} aria-current="{% if page.url == tab.url %}page{% else %}true{% endif %}"{% endif %}>{{ tab.title | escape }}</a>
-      {%- endfor %}
-    </nav>
-  </header>
+  {% include header.html %}
   {%- endunless %}
   <main>
     {{ content }}
@@ -49,24 +32,5 @@
       <a href="https://github.com/{{ site.github_username | escape }}">GitHub</a>
     </nav>
   </footer>
-  {%- unless page.layout == 'home' %}
-  <script>
-    (function () {
-      var button = document.querySelector('.menu-button');
-      function setOpen(open) {
-        button.setAttribute('aria-expanded', String(open));
-      }
-      button.addEventListener('click', function () {
-        setOpen(button.getAttribute('aria-expanded') !== 'true');
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-          setOpen(false);
-          button.focus();
-        }
-      });
-    })();
-  </script>
-  {%- endunless %}
 </body>
 </html>

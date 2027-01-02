@@ -741,6 +741,7 @@ function iHeartYou(){
 	// No replay. Fuck it.
 	setTimeout(function(){
 		document.getElementById("whole_container").style.top = "-200%";
+		document.getElementById("screen_three").inert = false;
 	},7300);
 	setTimeout(function(){
 		yourMessage.focus();
@@ -810,10 +811,11 @@ yourLink.onclick = function(){
 
 
 var introCanvas = document.getElementById("canvas_intro");
-introCanvas.width = window.innerWidth;
-introCanvas.height = window.innerHeight;
-var cx = window.innerWidth/2;
-var cy = window.innerHeight/2;
+var gameScaler = document.getElementById("game_scaler");
+introCanvas.width = gameScaler.offsetWidth;
+introCanvas.height = gameScaler.offsetHeight;
+var cx = introCanvas.width/2;
+var cy = introCanvas.height/2;
 
 window.INTRO_LEVEL = {
 
